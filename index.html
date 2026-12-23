@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+<title>NVM STORE - Robux</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #090d18;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: linear-gradient(135deg, #15274d, #071020);
+  padding: 30px 20px;
+  text-align: center;
+  border-bottom: 2px solid #00bfff;
+}
+
+header h1 {
+  color: #38bdf8;
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: 3px;
+}
+
+header p {
+  color: #cbd5e1;
+}
+
+main {
+  max-width: 700px;
+  margin: auto;
+  padding: 18px;
+}
+
+h2 {
+  font-size: 21px;
+}
+
+.katalog {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  color: white;
+  border: none;
+}
+
+.paket {
+  background: #151e32;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 16px 8px;
+  font-size: 18px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.paket small {
+  display: block;
+  margin-top: 8px;
+  color: #38bdf8;
+  font-size: 15px;
+}
+
+.paket.aktif {
+  border: 2px solid #38bdf8;
+  background: #173456;
+  box-shadow: 0 0 12px #00bfff55;
+}
+
+.panel {
+  background: #151e32;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border-radius: 9px;
+  border: 1px solid #475569;
+  background: #090d18;
+  color: white;
+  font-size: 16px;
+}
+
+.total {
+  font-size: 24px;
+  font-weight: bold;
+  color: #38bdf8;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.copy {
+  background: #2563eb;
+}
+
+.wa {
+  background: #15803d;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.catatan {
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#status {
+  color: #facc15;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  color: #94a3b8;
+  padding: 25px 10px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>NVM STORE</h1>
+  <p>Jajan Robux Murah Meriah</p>
+</header>
+
+<main>
+  <h2>1. Pilih Paket Robux</h2>
+
+  <div id="katalog" class="katalog"></div>
+
+  <section class="panel">
+    <h2>2. Data Pembeli</h2>
+
+    <label for="username">Username Roblox</label>
+    <input id="username"
+      placeholder="Masukkan username Roblox"
+      autocomplete="off">
+
+    <p id="pilihan">Belum memilih paket.</p>
+    <p id="total" class="total">Rp0</p>
+  </section>
+
+  <section class="panel">
+    <h2>3. Pembayaran GoPay</h2>
+
+    <p>Transfer ke nomor:</p>
+    <strong id="nomorTampil">085771126924</strong>
+    <p>Atas nama: Jindan</p>
+
+    <button class="btn copy" onclick="salinNomor()">
+      Salin Nomor GoPay
+    </button>
+
+    <p class="catatan">
+      Pastikan nama penerima dan nominal sesuai
+      sebelum melakukan transfer.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>4. Kirim Pesanan</h2>
+
+    <p class="catatan">
+      Setelah membayar, kirim detail pesanan
+      melalui WhatsApp untuk konfirmasi manual.
+    </p>
+
+    <button id="kirim" class="btn wa"
+      onclick="kirimPesanan()" disabled>
+      Kirim Pesanan ke WhatsApp
+    </button>
+
+    <p id="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Informasi Toko</h2>
+
+    <p class="catatan">
+      • Gunakan username Roblox yang benar.<br>
+      • Robux tidak selalu masuk secara langsung.<br>
+      • Pesanan diproses setelah pembayaran terverifikasi.<br>
+      • Jangan pernah memberikan password, OTP,
+      atau foto wajah kepada penjual.<br>
+      • Metode penyaluran mengikuti aturan Roblox.
+    </p>
+  </section>
+</main>
+
+<footer>
+  NVM STORE — Roblox Top Up
+</footer>
+
+<script>
+const paket = [
+  [20,6000],
+  [30,7000],
+  [40,8000],
+  [50,11000],
+  [60,12000],
+  [70,13000],
+  [80,15000],
+  [90,18000],
+  [100,19000],
+  [200,34000],
+  [300,49000],
+  [400,63000],
+  [500,78000],
+  [1000,155000],
+  [2000,300000],
+  [3000,445000],
+  [4000,590000],
+  [5000,735000]
+];
+
+const gopay = "085771126924";
+const whatsapp = "6285771126924";
+
+let pilihan = null;
+
+const katalog = document.getElementById("katalog");
+const username = document.getElementById("username");
+const kirim = document.getElementById("kirim");
+const statusEl = document.getElementById("status");
+
+function rupiah(n) {
+  return "Rp" + n.toLocaleString("id-ID");
+}
+
+paket.forEach(([rbx, harga]) => {
+  const tombol = document.createElement("button");
+
+  tombol.className = "paket";
+  tombol.type = "button";
+  tombol.innerHTML =
+    rbx + " RBX<small>" + rupiah(harga) + "</small>";
+
+  tombol.onclick = () => {
+    document.querySelectorAll(".paket").forEach(el => {
+      el.classList.remove("aktif");
+      el.setAttribute("aria-pressed", "false");
+    });
+
+    tombol.classList.add("aktif");
+    tombol.setAttribute("aria-pressed", "true");
+
+    pilihan = {rbx, harga};
+
+    document.getElementById("pilihan").textContent =
+      "Paket dipilih: " + rbx + " RBX";
+
+    document.getElementById("total").textContent =
+      rupiah(harga);
+
+    statusEl.textContent = "";
+    perbaruiTombol();
+  };
+
+  tombol.setAttribute("aria-pressed", "false");
+  katalog.appendChild(tombol);
+});
+
+function perbaruiTombol() {
+  kirim.disabled = !pilihan || !username.value.trim();
+}
+
+username.addEventListener("input", perbaruiTombol);
+
+async function salinNomor() {
+  try {
+    await navigator.clipboard.writeText(gopay);
+    alert("Nomor GoPay berhasil disalin.");
+  } catch {
+    prompt("Salin nomor GoPay berikut:", gopay);
+  }
+}
+
+function kirimPesanan() {
+  const user = username.value.trim();
+
+  if (!pilihan || !user) {
+    alert("Pilih paket dan isi username.");
+    return;
+  }
+
+  if (!/^[a-zA-Z0-9_]{3,20}$/.test(user)) {
+    alert("Periksa kembali username Roblox.");
+    return;
+  }
+
+  const id = "NVM-" + Date.now();
+
+  const pesan =
+    "Halo NVM STORE!\n\n" +
+    "ID Pesanan: " + id + "\n" +
+    "Username Roblox: " + user + "\n" +
+    "Paket: " + pilihan.rbx + " RBX\n" +
+    "Total: " + rupiah(pilihan.harga) + "\n" +
+    "Metode: GoPay\n\n" +
+    "Mohon konfirmasi pesanan saya.";
+
+  const link =
+    "https://wa.me/" + whatsapp +
+    "?text=" + encodeURIComponent(pesan);
+
+  statusEl.textContent =
+    "ID: " + id +
+    " — Lanjutkan pengiriman pesan di WhatsApp.";
+
+  window.location.href = link;
+}
+</script>
+
+</body>
+</html>
